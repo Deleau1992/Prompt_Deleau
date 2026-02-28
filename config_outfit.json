@@ -1,0 +1,1659 @@
+{
+  "meta": {
+    "version": "2.6",
+    "notes": "FULL rebuild (copy/paste): Underlayer, Headwear, Bag/Strap Gear, Color Palette + many outfit presets incl. +20 '1-click looks' that set underlayer/top/outerwear/shoes/headwear/bag/palette + often scene/lighting/mood. SFW-focused. Types: dropdown (default), multiselect, preset_selector, preset_mode."
+  },
+  "ui": {
+    "default_weight": 1.0,
+    "weight_min": 0.0,
+    "weight_max": 2.0,
+    "weight_step": 0.05,
+    "show_weight_for_each_field": true,
+    "show_lock_for_each_field": true,
+    "multiselect_height": 7,
+    "live_preview_default": true,
+    "live_preview_debounce_ms": 250,
+    "prompt_joiner": ", ",
+    "skip_values": ["none", "", null],
+    "tag_wrapping": {
+      "enabled": true,
+      "mode": "paren_weight",
+      "example": "(tag:1.2)"
+    }
+  },
+  "random": {
+    "allow_none": false,
+    "none_probability": 0.05,
+    "multiselect_min": 1,
+    "multiselect_max": 4,
+    "quality_min": 1,
+    "quality_max": 6,
+    "respect_locks": true
+  },
+  "sections_order": [
+    "Global / Subject",
+    "Positive Preset",
+    "Outfit Preset",
+    "Hair",
+    "Head & Face",
+    "Neck & Accessories",
+    "Upper Body / Chest",
+    "Waist / Hips",
+    "Legs",
+    "Feet / Shoes",
+    "Pose & Composition",
+    "Camera",
+    "Lighting",
+    "Scenery",
+    "Mood / Color Grade",
+    "Color Palette",
+    "Art Style & Quality",
+    "Negative Preset",
+    "Negative Prompt Helpers"
+  ],
+  "presets": {
+    "none": { "label": "None", "add_tags": [], "set_fields": {} },
+
+    "pos_photoreal_studio": {
+      "label": "POS: Photoreal Studio Portrait",
+      "add_tags": [
+        "photorealistic",
+        "highly detailed",
+        "sharp focus",
+        "natural skin texture",
+        "realistic lighting",
+        "studio background",
+        "professional portrait"
+      ],
+      "set_fields": {
+        "style": "photorealistic",
+        "lighting_type": "soft studio lighting",
+        "framing": "portrait",
+        "lens_style": "85mm portrait",
+        "background_focus": "bokeh background",
+        "palette_base": "neutral tones"
+      }
+    },
+    "pos_cinematic_filmstill": {
+      "label": "POS: Cinematic Film Still",
+      "add_tags": [
+        "cinematic",
+        "film still",
+        "dramatic lighting",
+        "subtle film grain",
+        "color grading",
+        "high contrast",
+        "depth of field"
+      ],
+      "set_fields": {
+        "lens_style": "cinematic lens",
+        "lighting_type": "cinematic lighting",
+        "light_quality": "high contrast",
+        "mood": "moody",
+        "color_grade": "teal and orange",
+        "style": "cinematic"
+      }
+    },
+    "pos_soft_beauty": {
+      "label": "POS: Soft Beauty Look",
+      "add_tags": [
+        "soft lighting",
+        "clean beauty",
+        "dewy skin",
+        "natural makeup",
+        "pleasant expression",
+        "gentle shadows"
+      ],
+      "set_fields": {
+        "lighting_type": "soft studio lighting",
+        "skin": "dewy skin",
+        "makeup": "natural makeup",
+        "expression": "soft smile",
+        "mood": "clean",
+        "palette_base": "pastel palette"
+      }
+    },
+    "pos_outdoor_nature": {
+      "label": "POS: Outdoor Nature Portrait",
+      "add_tags": [
+        "outdoor",
+        "natural light",
+        "golden hour lighting",
+        "soft bokeh",
+        "fresh atmosphere",
+        "realistic colors"
+      ],
+      "set_fields": {
+        "scene_type": "forest",
+        "lighting_type": "golden hour lighting",
+        "time_weather": "sunset",
+        "background_focus": "bokeh background",
+        "palette_base": "earth tones",
+        "mood": "calm"
+      }
+    },
+    "pos_modern_office": {
+      "label": "POS: Modern Office Professional",
+      "add_tags": [
+        "office outfit",
+        "business attire",
+        "neat appearance",
+        "professional look",
+        "clean background"
+      ],
+      "set_fields": {
+        "scene_type": "office",
+        "lighting_type": "soft studio lighting",
+        "mood": "clean",
+        "palette_base": "neutral tones",
+        "style": "photorealistic"
+      }
+    },
+    "pos_street_fashion": {
+      "label": "POS: Street Fashion Editorial",
+      "add_tags": [
+        "street fashion",
+        "editorial photo",
+        "stylish outfit",
+        "urban background",
+        "sharp details",
+        "dynamic pose"
+      ],
+      "set_fields": {
+        "scene_type": "city street",
+        "lens_style": "50mm photo",
+        "pose": "walking",
+        "framing": "full body",
+        "style": "editorial photo",
+        "color_grade": "crisp contrast"
+      }
+    },
+    "pos_cozy_cafe": {
+      "label": "POS: Cozy Cafe Vibe",
+      "add_tags": ["cozy atmosphere", "warm lighting", "cafe interior", "soft shadows", "pleasant mood"],
+      "set_fields": {
+        "scene_type": "cafe",
+        "lighting_type": "moody lighting",
+        "light_quality": "low contrast",
+        "mood": "warm",
+        "palette_base": "warm color palette"
+      }
+    },
+    "pos_cyberpunk_neon": {
+      "label": "POS: Cyberpunk Neon",
+      "add_tags": ["cyberpunk city", "neon lighting", "neon reflections", "futuristic vibe", "high detail"],
+      "set_fields": {
+        "scene_type": "cyberpunk city",
+        "lighting_type": "neon lighting",
+        "style": "cinematic",
+        "palette_base": "neon palette",
+        "palette_accent": "neon accents"
+      }
+    },
+
+    "techwear": {
+      "label": "Outfit: Techwear (legacy key)",
+      "add_tags": ["techwear outfit", "tactical straps", "utility belt", "black hoodie", "cargo pants", "futuristic streetwear"],
+      "set_fields": {
+        "top_clothing": "hoodie",
+        "top_material": "synthetic fabric",
+        "bottom_clothing": "cargo pants",
+        "belt_accessory": "utility belt",
+        "shoes": "combat boots",
+        "scene_type": "city street"
+      }
+    },
+    "office": {
+      "label": "Outfit: Office / Business (legacy key)",
+      "add_tags": ["office outfit", "business attire", "blazer", "smart casual", "neat appearance"],
+      "set_fields": {
+        "top_clothing": "business suit",
+        "bottom_clothing": "suit pants",
+        "shoes": "loafers",
+        "scene_type": "office",
+        "lighting_type": "soft studio lighting"
+      }
+    },
+    "cyberpunk": {
+      "label": "Outfit: Cyberpunk (legacy key)",
+      "add_tags": ["cyberpunk outfit", "neon accents", "futuristic jacket", "street samurai vibe", "holographic accessories"],
+      "set_fields": {
+        "top_clothing": "leather jacket",
+        "top_material": "leather",
+        "bottom_clothing": "leather pants (fashion)",
+        "scene_type": "cyberpunk city",
+        "lighting_type": "neon lighting"
+      }
+    },
+
+    "outfit_techwear": {
+      "label": "Outfit: Techwear (Core)",
+      "add_tags": ["techwear outfit", "futuristic streetwear", "clean silhouette", "utility details"],
+      "set_fields": {
+        "underlayer": "long-sleeve base layer",
+        "top_clothing": "hoodie",
+        "outerwear": "utility jacket",
+        "top_material": "synthetic fabric",
+        "bottom_clothing": "cargo pants",
+        "belt_accessory": "utility belt",
+        "bag_strap_gear": "utility harness",
+        "shoes": "combat boots",
+        "headwear": "beanie",
+        "scene_type": "city street",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "clean",
+        "color_grade": "crisp contrast"
+      }
+    },
+    "outfit_office": {
+      "label": "Outfit: Office / Business (Core)",
+      "add_tags": ["office outfit", "business attire", "tailored look", "neat appearance", "professional styling"],
+      "set_fields": {
+        "underlayer": "button-up undershirt",
+        "top_clothing": "business suit",
+        "outerwear": "blazer",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "loafers",
+        "bag_strap_gear": "tote bag",
+        "headwear": "none",
+        "scene_type": "office",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "navy",
+        "palette_accent": "gold accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_cyberpunk": {
+      "label": "Outfit: Cyberpunk (Core)",
+      "add_tags": ["cyberpunk outfit", "neon accents", "futuristic jacket", "street vibe", "night city"],
+      "set_fields": {
+        "underlayer": "compression base layer",
+        "top_clothing": "leather jacket",
+        "outerwear": "utility jacket",
+        "top_material": "leather",
+        "bottom_clothing": "leather pants (fashion)",
+        "shoes": "combat boots",
+        "bag_strap_gear": "chest rig (fashion)",
+        "headwear": "cap",
+        "scene_type": "cyberpunk city",
+        "lighting_type": "neon lighting",
+        "palette_base": "neon palette",
+        "palette_primary_color": "black",
+        "palette_accent": "neon accents",
+        "mood": "energetic",
+        "color_grade": "high saturation"
+      }
+    },
+
+    "outfit_business_neutral": {
+      "label": "Outfit: Business Neutral (Clean Corporate)",
+      "add_tags": ["smart casual", "clean lines", "corporate style", "minimal accessories"],
+      "set_fields": {
+        "underlayer": "button-up undershirt",
+        "top_clothing": "blazer",
+        "outerwear": "blazer",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "oxfords",
+        "bag_strap_gear": "tote bag",
+        "headwear": "none",
+        "scene_type": "conference room",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "gray",
+        "palette_accent": "silver accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_business_creative": {
+      "label": "Outfit: Business Creative (Agency)",
+      "add_tags": ["creative professional", "smart layers", "modern look", "editorial vibe"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "blazer",
+        "outerwear": "blazer",
+        "bottom_clothing": "wide-leg pants",
+        "shoes": "loafers",
+        "bag_strap_gear": "crossbody bag",
+        "headwear": "none",
+        "scene_type": "modern apartment",
+        "palette_base": "muted colors",
+        "palette_primary_color": "beige",
+        "palette_accent": "gold accents",
+        "mood": "clean",
+        "style": "editorial photo"
+      }
+    },
+
+    "outfit_minimal_monochrome": {
+      "label": "Outfit: Minimal (Monochrome)",
+      "add_tags": ["minimal outfit", "monochrome", "clean silhouette", "modern fashion"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "shirt",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "platform sneakers",
+        "bag_strap_gear": "none",
+        "headwear": "none",
+        "color_grade": "monochrome",
+        "palette_base": "monochrome black and white",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_minimal_earth": {
+      "label": "Outfit: Minimal (Earth Tones)",
+      "add_tags": ["minimal outfit", "earth tones", "calm styling", "natural look"],
+      "set_fields": {
+        "underlayer": "basic tank top",
+        "top_clothing": "cardigan",
+        "top_material": "linen",
+        "bottom_clothing": "wide-leg pants",
+        "shoes": "clogs",
+        "bag_strap_gear": "tote bag",
+        "headwear": "wide-brim hat",
+        "scene_type": "garden",
+        "palette_base": "earth tones",
+        "palette_primary_color": "olive",
+        "palette_accent": "gold accents",
+        "mood": "calm",
+        "material_theme": "linen textures"
+      }
+    },
+
+    "outfit_streetwear_oversized": {
+      "label": "Outfit: Streetwear (Oversized)",
+      "add_tags": ["streetwear", "oversized hoodie", "urban style", "casual outfit", "fashion editorial"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "hoodie",
+        "top_fit": "loose fit",
+        "top_material": "cotton",
+        "bottom_clothing": "straight jeans",
+        "shoes": "chunky sneakers",
+        "bag_strap_gear": "backpack",
+        "headwear": "cap",
+        "scene_type": "city street",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "mood": "energetic"
+      }
+    },
+    "outfit_streetwear_layered": {
+      "label": "Outfit: Streetwear (Layered)",
+      "add_tags": ["layered outfit", "street fashion", "stylish layering", "urban vibe"],
+      "set_fields": {
+        "underlayer": "long-sleeve base layer",
+        "top_clothing": "denim jacket",
+        "outerwear": "utility jacket",
+        "top_fit": "open jacket",
+        "bottom_clothing": "cargo pants",
+        "shoes": "high-top sneakers",
+        "bag_strap_gear": "crossbody bag",
+        "headwear": "beanie",
+        "scene_type": "city street",
+        "palette_base": "neutral tones",
+        "palette_accent": "silver accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_streetwear_winter": {
+      "label": "Outfit: Winter Streetwear (Puffer)",
+      "add_tags": ["winter streetwear", "puffer jacket", "layers", "cold city vibe"],
+      "set_fields": {
+        "underlayer": "thermal base layer",
+        "top_clothing": "hoodie",
+        "outerwear": "puffer jacket",
+        "bottom_clothing": "straight jeans",
+        "shoes": "winter boots",
+        "headwear": "beanie",
+        "bag_strap_gear": "backpack",
+        "scene_type": "rainy street",
+        "time_weather": "overcast",
+        "palette_base": "cold color palette",
+        "palette_primary_color": "navy",
+        "mood": "calm"
+      }
+    },
+
+    "outfit_rainy_commute": {
+      "label": "Outfit: Rainy Commute (Practical)",
+      "add_tags": ["rain jacket", "practical layers", "city commute", "wet pavement reflections"],
+      "set_fields": {
+        "underlayer": "long-sleeve base layer",
+        "top_clothing": "trench coat",
+        "outerwear": "rain jacket",
+        "bottom_clothing": "straight jeans",
+        "shoes": "rain boots",
+        "headwear": "cap",
+        "bag_strap_gear": "crossbody bag",
+        "scene_type": "rainy street",
+        "time_weather": "rain",
+        "palette_base": "cold color palette",
+        "palette_primary_color": "gray",
+        "mood": "moody"
+      }
+    },
+
+    "outfit_autumn_layers": {
+      "label": "Outfit: Autumn Layers (Coat + Knit)",
+      "add_tags": ["autumn outfit", "layered knitwear", "soft textures", "warm neutrals"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "knit sweater",
+        "outerwear": "long coat",
+        "top_material": "wool",
+        "bottom_clothing": "corduroy pants",
+        "shoes": "chelsea boots",
+        "headwear": "beret",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "city street",
+        "palette_base": "earth tones",
+        "palette_primary_color": "brown",
+        "palette_accent": "gold accents",
+        "mood": "warm",
+        "material_theme": "knit textures"
+      }
+    },
+
+    "outfit_winter_cozy_home": {
+      "label": "Outfit: Cozy Home (Winter Knit)",
+      "add_tags": ["cozy indoor", "soft knitwear", "warm mood", "home comfort"],
+      "set_fields": {
+        "underlayer": "thermal base layer",
+        "top_clothing": "knit sweater",
+        "outerwear": "cardigan",
+        "top_material": "wool",
+        "bottom_clothing": "joggers",
+        "shoes": "none",
+        "headwear": "none",
+        "bag_strap_gear": "none",
+        "scene_type": "cozy bedroom",
+        "lighting_type": "moody lighting",
+        "mood": "warm",
+        "palette_base": "warm color palette",
+        "palette_primary_color": "beige",
+        "material_theme": "knit textures"
+      }
+    },
+
+    "outfit_summer_city": {
+      "label": "Outfit: Summer City (Light Linen)",
+      "add_tags": ["summer outfit", "linen textures", "fresh look", "bright daylight"],
+      "set_fields": {
+        "underlayer": "basic tank top",
+        "top_clothing": "linen shirt",
+        "top_material": "linen",
+        "bottom_clothing": "bermuda shorts",
+        "shoes": "sandals",
+        "bag_strap_gear": "tote bag",
+        "headwear": "bucket hat",
+        "scene_type": "city street",
+        "time_weather": "daytime",
+        "palette_base": "pastel palette",
+        "palette_primary_color": "white",
+        "material_theme": "linen textures",
+        "mood": "energetic"
+      }
+    },
+
+    "outfit_festival_neon": {
+      "label": "Outfit: Festival Neon (SFW)",
+      "add_tags": ["festival outfit", "neon accents", "night scene", "energetic vibe"],
+      "set_fields": {
+        "underlayer": "compression base layer",
+        "top_clothing": "bomber jacket",
+        "bottom_clothing": "shorts",
+        "shoes": "chunky sneakers",
+        "bag_strap_gear": "belt bag",
+        "headwear": "bucket hat",
+        "scene_type": "rooftop at night",
+        "lighting_type": "neon lighting",
+        "mood": "energetic",
+        "palette_base": "neon palette",
+        "palette_primary_color": "black",
+        "palette_accent": "neon accents",
+        "color_grade": "high saturation"
+      }
+    },
+
+    "outfit_party_gala": {
+      "label": "Outfit: Evening Gala (Elegant)",
+      "add_tags": ["elegant evening", "refined look", "night out", "cinematic mood"],
+      "set_fields": {
+        "underlayer": "button-up undershirt",
+        "top_clothing": "silk blouse",
+        "outerwear": "blazer",
+        "bottom_clothing": "satin skirt",
+        "shoes": "high heels",
+        "bag_strap_gear": "clutch bag",
+        "headwear": "none",
+        "scene_type": "hotel lobby",
+        "lighting_type": "cinematic lighting",
+        "mood": "romantic",
+        "palette_base": "high saturation colors",
+        "palette_primary_color": "burgundy",
+        "palette_accent": "gold accents"
+      }
+    },
+
+    "outfit_sporty_runner": {
+      "label": "Outfit: Sporty Runner (Athleisure)",
+      "add_tags": ["athleisure", "sporty outfit", "clean fit", "active lifestyle"],
+      "set_fields": {
+        "underlayer": "sports base layer",
+        "top_clothing": "windbreaker",
+        "outerwear": "windbreaker",
+        "bottom_clothing": "leggings",
+        "shoes": "running shoes",
+        "headwear": "cap",
+        "bag_strap_gear": "none",
+        "scene_type": "outdoor",
+        "time_weather": "daytime",
+        "palette_base": "high saturation colors",
+        "palette_primary_color": "blue",
+        "mood": "energetic"
+      }
+    },
+
+    "outfit_travel_minimal": {
+      "label": "Outfit: Travel Minimal (Airport)",
+      "add_tags": ["travel outfit", "comfortable layers", "minimal styling", "clean look"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "zip-up hoodie",
+        "outerwear": "windbreaker",
+        "bottom_clothing": "joggers",
+        "shoes": "sneakers",
+        "bag_strap_gear": "backpack",
+        "headwear": "cap",
+        "scene_type": "indoor",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "gray",
+        "mood": "clean"
+      }
+    },
+
+    "outfit_academic_prep": {
+      "label": "Outfit: Academic Prep (Library)",
+      "add_tags": ["academic style", "preppy look", "clean outfit", "library vibe"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "cardigan",
+        "bottom_clothing": "tennis skirt",
+        "shoes": "loafers",
+        "headwear": "beret",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "library",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "navy",
+        "palette_accent": "gold accents",
+        "mood": "clean"
+      }
+    },
+
+    "outfit_biker_leather": {
+      "label": "Outfit: Biker (Leather Jacket)",
+      "add_tags": ["biker style", "leather jacket", "cool vibe", "street attitude"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "motorcycle jacket",
+        "top_material": "leather",
+        "bottom_clothing": "jeans",
+        "shoes": "chelsea boots",
+        "headwear": "none",
+        "bag_strap_gear": "camera strap",
+        "scene_type": "city street",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "material_theme": "leather textures",
+        "mood": "dramatic"
+      }
+    },
+
+    "outfit_tactical_operator": {
+      "label": "Outfit: Tactical (Operator SFW)",
+      "add_tags": ["tactical outfit", "utility gear", "straps", "functional clothing", "action vibe"],
+      "set_fields": {
+        "underlayer": "compression base layer",
+        "top_clothing": "tactical vest",
+        "outerwear": "tactical jacket",
+        "top_material": "nylon",
+        "bottom_clothing": "cargo pants",
+        "belt_accessory": "utility belt",
+        "shoes": "combat boots (polished)",
+        "bag_strap_gear": "utility harness",
+        "headwear": "cap",
+        "scene_type": "futuristic lab",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "dramatic"
+      }
+    },
+
+    "outfit_denim_on_denim": {
+      "label": "Outfit: Denim on Denim",
+      "add_tags": ["denim on denim", "casual fashion", "street style", "textured fabric"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "denim jacket",
+        "top_material": "denim",
+        "bottom_clothing": "jeans",
+        "shoes": "sneakers",
+        "bag_strap_gear": "crossbody bag",
+        "headwear": "cap",
+        "scene_type": "city street",
+        "palette_base": "muted colors",
+        "palette_primary_color": "blue",
+        "material_theme": "denim textures",
+        "mood": "energetic"
+      }
+    },
+
+    /* ========================= */
+    /* +20 EXTRA 1-CLICK LOOKS   */
+    /* ========================= */
+
+    "outfit_urban_night_minimal": {
+      "label": "1-Click: Urban Night Minimal",
+      "add_tags": ["night street", "minimal outfit", "clean silhouette", "city lights"],
+      "set_fields": {
+        "underlayer": "long-sleeve base layer",
+        "top_clothing": "long coat",
+        "outerwear": "long coat",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "chelsea boots",
+        "headwear": "none",
+        "bag_strap_gear": "crossbody bag",
+        "scene_type": "city street",
+        "time_weather": "night",
+        "lighting_type": "moody lighting",
+        "palette_base": "monochrome black and white",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "moody",
+        "color_grade": "crisp contrast"
+      }
+    },
+    "outfit_cafe_chic_warm": {
+      "label": "1-Click: Cafe Chic Warm",
+      "add_tags": ["cafe interior", "soft layers", "warm mood", "cozy styling"],
+      "set_fields": {
+        "underlayer": "basic tank top",
+        "top_clothing": "cardigan",
+        "outerwear": "cardigan",
+        "bottom_clothing": "midi skirt",
+        "shoes": "mary janes",
+        "headwear": "beret",
+        "bag_strap_gear": "handbag",
+        "scene_type": "cafe",
+        "lighting_type": "moody lighting",
+        "palette_base": "warm color palette",
+        "palette_primary_color": "beige",
+        "palette_accent": "gold accents",
+        "mood": "warm",
+        "material_theme": "knit textures"
+      }
+    },
+    "outfit_spring_pastel_clean": {
+      "label": "1-Click: Spring Pastel Clean",
+      "add_tags": ["spring look", "pastel tones", "clean styling", "soft daylight"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "blouse",
+        "outerwear": "none",
+        "bottom_clothing": "a-line skirt",
+        "shoes": "loafers",
+        "headwear": "headscarf",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "garden",
+        "time_weather": "daytime",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "pastel palette",
+        "palette_primary_color": "lavender",
+        "palette_accent": "white accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_museum_editorial": {
+      "label": "1-Click: Museum Editorial",
+      "add_tags": ["museum setting", "editorial fashion", "clean lines", "gallery vibe"],
+      "set_fields": {
+        "underlayer": "turtleneck underlayer",
+        "top_clothing": "blazer",
+        "outerwear": "blazer",
+        "bottom_clothing": "wide-leg pants",
+        "shoes": "oxfords",
+        "headwear": "none",
+        "bag_strap_gear": "handbag",
+        "scene_type": "museum",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "gray",
+        "palette_accent": "gold accents",
+        "mood": "clean",
+        "style": "editorial photo"
+      }
+    },
+    "outfit_coastal_sunset_boho": {
+      "label": "1-Click: Coastal Sunset Boho",
+      "add_tags": ["beach sunset", "boho vibe", "flowy silhouette", "golden light"],
+      "set_fields": {
+        "underlayer": "basic tank top",
+        "top_clothing": "blouse",
+        "outerwear": "none",
+        "bottom_clothing": "long skirt",
+        "shoes": "sandals",
+        "headwear": "wide-brim hat",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "beach",
+        "time_weather": "sunset",
+        "lighting_type": "golden hour lighting",
+        "palette_base": "earth tones",
+        "palette_primary_color": "beige",
+        "palette_accent": "gold accents",
+        "mood": "romantic"
+      }
+    },
+    "outfit_rooftop_evening_smart": {
+      "label": "1-Click: Rooftop Evening Smart",
+      "add_tags": ["rooftop at night", "smart outfit", "night out vibe", "city lights"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "blazer",
+        "outerwear": "blazer",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "dress shoes",
+        "headwear": "none",
+        "bag_strap_gear": "clutch bag",
+        "scene_type": "rooftop at night",
+        "time_weather": "night",
+        "lighting_type": "cinematic lighting",
+        "palette_base": "high saturation colors",
+        "palette_primary_color": "red",
+        "palette_accent": "gold accents",
+        "mood": "dramatic"
+      }
+    },
+    "outfit_subway_city_tech": {
+      "label": "1-Click: Subway City Tech",
+      "add_tags": ["subway station", "techwear", "urban commute", "clean utility"],
+      "set_fields": {
+        "underlayer": "compression base layer",
+        "top_clothing": "hoodie",
+        "outerwear": "windbreaker",
+        "bottom_clothing": "cargo pants",
+        "shoes": "high-top sneakers",
+        "headwear": "cap",
+        "bag_strap_gear": "backpack",
+        "scene_type": "subway station",
+        "lighting_type": "dramatic lighting",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "energetic"
+      }
+    },
+    "outfit_forest_walk_earth": {
+      "label": "1-Click: Forest Walk Earth",
+      "add_tags": ["forest background", "natural outfit", "earthy tones", "calm mood"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "sweater",
+        "outerwear": "utility jacket",
+        "bottom_clothing": "chinos",
+        "shoes": "boots",
+        "headwear": "beanie",
+        "bag_strap_gear": "backpack",
+        "scene_type": "forest",
+        "lighting_type": "golden hour lighting",
+        "palette_base": "earth tones",
+        "palette_primary_color": "olive",
+        "palette_accent": "gold accents",
+        "mood": "calm"
+      }
+    },
+    "outfit_office_power_gray": {
+      "label": "1-Click: Office Power Gray",
+      "add_tags": ["power outfit", "corporate", "clean tailoring", "professional headshot vibe"],
+      "set_fields": {
+        "underlayer": "button-up undershirt",
+        "top_clothing": "blazer",
+        "outerwear": "blazer",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "oxfords",
+        "headwear": "none",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "office",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "gray",
+        "palette_accent": "silver accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_office_navy_gold": {
+      "label": "1-Click: Office Navy + Gold",
+      "add_tags": ["executive look", "navy palette", "gold accents", "neat appearance"],
+      "set_fields": {
+        "underlayer": "button-up undershirt",
+        "top_clothing": "business suit",
+        "outerwear": "blazer",
+        "bottom_clothing": "suit pants",
+        "shoes": "loafers",
+        "headwear": "none",
+        "bag_strap_gear": "handbag",
+        "scene_type": "conference room",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "navy",
+        "palette_accent": "gold accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_winter_snow_coat": {
+      "label": "1-Click: Winter Snow Coat",
+      "add_tags": ["snow landscape", "winter coat", "cozy layers", "cold atmosphere"],
+      "set_fields": {
+        "underlayer": "thermal base layer",
+        "top_clothing": "winter coat",
+        "outerwear": "winter coat",
+        "bottom_clothing": "straight jeans",
+        "shoes": "winter boots",
+        "headwear": "beanie",
+        "bag_strap_gear": "backpack",
+        "scene_type": "snow landscape",
+        "time_weather": "snow",
+        "lighting_type": "overcast lighting",
+        "palette_base": "cold color palette",
+        "palette_primary_color": "white",
+        "palette_accent": "silver accents",
+        "mood": "calm"
+      }
+    },
+    "outfit_rain_reflection_neon": {
+      "label": "1-Click: Rain Reflection Neon",
+      "add_tags": ["rainy street", "neon reflections", "night city", "cinematic vibe"],
+      "set_fields": {
+        "underlayer": "compression base layer",
+        "top_clothing": "leather jacket",
+        "outerwear": "rain jacket",
+        "top_material": "leather",
+        "bottom_clothing": "leather pants (fashion)",
+        "shoes": "combat boots",
+        "headwear": "cap",
+        "bag_strap_gear": "crossbody bag",
+        "scene_type": "rainy street",
+        "time_weather": "rain",
+        "lighting_type": "neon lighting",
+        "palette_base": "neon palette",
+        "palette_primary_color": "black",
+        "palette_accent": "neon accents",
+        "mood": "dramatic",
+        "color_grade": "high saturation"
+      }
+    },
+    "outfit_bar_night_glam": {
+      "label": "1-Click: Bar Night Glam",
+      "add_tags": ["bar interior", "night out", "glam vibe", "moody lighting"],
+      "set_fields": {
+        "underlayer": "basic tank top",
+        "top_clothing": "silk blouse",
+        "outerwear": "blazer",
+        "bottom_clothing": "mini skirt",
+        "shoes": "high heels",
+        "headwear": "none",
+        "bag_strap_gear": "clutch bag",
+        "scene_type": "bar",
+        "lighting_type": "moody lighting",
+        "palette_base": "high saturation colors",
+        "palette_primary_color": "purple",
+        "palette_accent": "gold accents",
+        "mood": "romantic"
+      }
+    },
+    "outfit_cafe_reader_soft": {
+      "label": "1-Click: Cafe Reader Soft",
+      "add_tags": ["reading a book", "soft knit", "cozy cafe", "warm tones"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "knit sweater",
+        "outerwear": "cardigan",
+        "bottom_clothing": "midi skirt",
+        "shoes": "loafers",
+        "headwear": "beanie",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "cafe",
+        "lighting_type": "moody lighting",
+        "mood": "warm",
+        "palette_base": "warm color palette",
+        "palette_primary_color": "beige",
+        "material_theme": "knit textures"
+      }
+    },
+    "outfit_studio_athleisure_clean": {
+      "label": "1-Click: Studio Athleisure Clean",
+      "add_tags": ["studio", "athleisure", "clean fit", "sporty minimal"],
+      "set_fields": {
+        "underlayer": "sports base layer",
+        "top_clothing": "sports bra",
+        "outerwear": "none",
+        "bottom_clothing": "leggings",
+        "shoes": "running shoes",
+        "headwear": "hairband (sport)",
+        "bag_strap_gear": "none",
+        "scene_type": "studio",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "black",
+        "palette_accent": "white accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_modern_apartment_lounge": {
+      "label": "1-Click: Modern Apartment Lounge",
+      "add_tags": ["modern apartment", "lounge fit", "comfortable layers", "clean mood"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "zip-up hoodie",
+        "outerwear": "cardigan",
+        "bottom_clothing": "joggers",
+        "shoes": "none",
+        "headwear": "none",
+        "bag_strap_gear": "none",
+        "scene_type": "modern apartment",
+        "lighting_type": "window light",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "gray",
+        "mood": "calm"
+      }
+    },
+    "outfit_garden_daylight_picnic": {
+      "label": "1-Click: Garden Daylight Picnic",
+      "add_tags": ["garden", "daylight", "soft casual", "fresh colors"],
+      "set_fields": {
+        "underlayer": "basic tank top",
+        "top_clothing": "blouse",
+        "outerwear": "none",
+        "bottom_clothing": "a-line skirt",
+        "shoes": "sandals",
+        "headwear": "wide-brim hat",
+        "bag_strap_gear": "tote bag",
+        "scene_type": "garden",
+        "time_weather": "daytime",
+        "lighting_type": "golden hour lighting",
+        "palette_base": "pastel palette",
+        "palette_primary_color": "pink",
+        "palette_accent": "white accents",
+        "mood": "calm"
+      }
+    },
+    "outfit_hotel_lobby_business_travel": {
+      "label": "1-Click: Hotel Lobby Business Travel",
+      "add_tags": ["hotel lobby", "business travel", "smart layers", "clean look"],
+      "set_fields": {
+        "underlayer": "button-up undershirt",
+        "top_clothing": "blazer",
+        "outerwear": "long coat",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "dress shoes",
+        "headwear": "none",
+        "bag_strap_gear": "handbag",
+        "scene_type": "hotel lobby",
+        "lighting_type": "soft studio lighting",
+        "palette_base": "neutral tones",
+        "palette_primary_color": "navy",
+        "palette_accent": "gold accents",
+        "mood": "clean"
+      }
+    },
+    "outfit_cyber_lab_operator_clean": {
+      "label": "1-Click: Cyber Lab Operator Clean",
+      "add_tags": ["futuristic lab", "clean tactical", "utility gear", "high detail"],
+      "set_fields": {
+        "underlayer": "compression base layer",
+        "top_clothing": "tactical vest",
+        "outerwear": "utility jacket",
+        "bottom_clothing": "cargo pants",
+        "shoes": "combat boots (polished)",
+        "headwear": "cap",
+        "bag_strap_gear": "utility harness",
+        "scene_type": "futuristic lab",
+        "lighting_type": "dramatic lighting",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "dramatic"
+      }
+    },
+    "outfit_rooftop_skyline_cinematic": {
+      "label": "1-Click: Rooftop Skyline Cinematic",
+      "add_tags": ["cinematic portrait", "rooftop at night", "city skyline", "film still vibe"],
+      "set_fields": {
+        "underlayer": "long-sleeve base layer",
+        "top_clothing": "leather jacket",
+        "outerwear": "long coat",
+        "bottom_clothing": "tailored trousers",
+        "shoes": "chelsea boots",
+        "headwear": "none",
+        "bag_strap_gear": "crossbody bag",
+        "scene_type": "rooftop at night",
+        "time_weather": "night",
+        "lighting_type": "cinematic lighting",
+        "palette_base": "muted colors",
+        "palette_primary_color": "black",
+        "palette_accent": "silver accents",
+        "mood": "dramatic",
+        "lens_style": "cinematic lens",
+        "style": "cinematic",
+        "color_grade": "teal and orange"
+      }
+    },
+
+    "outfit_streetwear_pastel_pop": {
+      "label": "1-Click: Streetwear Pastel Pop",
+      "add_tags": ["streetwear", "pastel colors", "fresh urban vibe", "editorial"],
+      "set_fields": {
+        "underlayer": "basic t-shirt",
+        "top_clothing": "hoodie",
+        "outerwear": "none",
+        "bottom_clothing": "straight jeans",
+        "shoes": "platform sneakers",
+        "headwear": "bucket hat",
+        "bag_strap_gear": "crossbody bag",
+        "scene_type": "city street",
+        "palette_base": "pastel palette",
+        "palette_primary_color": "teal",
+        "palette_accent": "white accents",
+        "mood": "energetic",
+        "style": "editorial photo"
+      }
+    }
+  },
+
+  "negative_presets": {
+    "neg_none": { "label": "NEG: None", "add_tags": [] },
+    "neg_universal_quality": {
+      "label": "NEG: Universal (Quality + Artifacts)",
+      "add_tags": [
+        "worst quality",
+        "low quality",
+        "lowres",
+        "jpeg artifacts",
+        "blurry",
+        "out of focus",
+        "noise",
+        "grainy",
+        "overexposed",
+        "underexposed",
+        "watermark",
+        "text",
+        "logo",
+        "signature",
+        "compression artifacts",
+        "color banding",
+        "oversharpen"
+      ]
+    },
+    "neg_anatomy_hands": {
+      "label": "NEG: Anatomy + Hands",
+      "add_tags": [
+        "bad anatomy",
+        "bad proportions",
+        "deformed",
+        "disfigured",
+        "extra limbs",
+        "missing limbs",
+        "extra fingers",
+        "missing fingers",
+        "bad hands",
+        "fused fingers",
+        "malformed hands",
+        "mutated hands",
+        "long neck",
+        "floating limbs"
+      ]
+    },
+    "neg_face_eyes": {
+      "label": "NEG: Face + Eyes",
+      "add_tags": [
+        "bad face",
+        "asymmetrical face",
+        "asymmetrical eyes",
+        "crossed eyes",
+        "lazy eye",
+        "distorted eyes",
+        "bad eyes",
+        "weird pupils",
+        "distorted mouth",
+        "bad teeth",
+        "uncanny",
+        "skin blemishes (unnatural)"
+      ]
+    },
+    "neg_background_clutter": {
+      "label": "NEG: Background / Composition",
+      "add_tags": [
+        "messy background",
+        "clutter",
+        "busy background",
+        "bad background",
+        "tiling",
+        "repeating pattern",
+        "duplicate subject",
+        "cropped head",
+        "cropped feet",
+        "cut off",
+        "out of frame",
+        "bad framing"
+      ]
+    },
+    "neg_ai_style_block": {
+      "label": "NEG: Block Obvious AI / Cartoonish",
+      "add_tags": [
+        "cartoon",
+        "anime",
+        "cgi",
+        "3d render (if unwanted)",
+        "plastic skin",
+        "wax skin",
+        "over-smoothed skin",
+        "doll-like",
+        "uncanny valley",
+        "fake texture"
+      ]
+    },
+    "neg_nsfw_blocker": {
+      "label": "NEG: NSFW Blocker (prevention)",
+      "add_tags": ["nsfw", "nudity", "nude", "explicit", "porn", "sex", "nipples", "areola", "genitals"]
+    }
+  },
+
+  "sections": {
+    "Global / Subject": {
+      "enable": true,
+      "fields": {
+        "subject_type": {
+          "label": "Subject Type",
+          "options": ["none", "1 person", "2 people", "group", "character portrait", "fashion model", "professional headshot", "editorial shoot"]
+        },
+        "age_style": { "label": "Age Style (SFW)", "options": ["none", "adult", "young adult", "mature adult"] },
+        "ethnicity_general": { "label": "Look / Features (neutral)", "options": ["none", "neutral features", "soft features", "sharp features", "balanced features"] }
+      }
+    },
+
+    "Positive Preset": {
+      "enable": true,
+      "fields": {
+        "positive_preset": { "label": "Positive Preset", "type": "preset_selector", "source": "presets", "filter_prefix": "pos_" },
+        "positive_preset_mode": {
+          "label": "Positive Preset Mode",
+          "type": "preset_mode",
+          "options": ["Add preset tags to prompt", "Apply preset to fields (set dropdowns)", "Both (add tags + set fields)"]
+        }
+      }
+    },
+
+    "Outfit Preset": {
+      "enable": true,
+      "fields": {
+        "outfit_preset": { "label": "Outfit Preset (separate)", "type": "preset_selector", "source": "presets", "filter_prefix": "outfit_" },
+        "preset_mode": {
+          "label": "Preset Mode",
+          "type": "preset_mode",
+          "options": ["Add preset tags to prompt", "Apply preset to fields (set dropdowns)", "Both (add tags + set fields)"]
+        }
+      }
+    },
+
+    "Hair": {
+      "enable": true,
+      "fields": {
+        "hair_style": {
+          "label": "Hair Style",
+          "type": "multiselect",
+          "options": [
+            "none",
+            "long straight hair",
+            "long wavy hair",
+            "soft curls",
+            "tight curls",
+            "short bob haircut",
+            "pixie cut",
+            "wolf cut",
+            "hime cut",
+            "undercut",
+            "side shave haircut",
+            "bald",
+            "ponytail",
+            "high ponytail",
+            "low ponytail",
+            "twin tails",
+            "braided hair",
+            "french braid",
+            "dutch braid",
+            "fishtail braid",
+            "messy bun",
+            "sleek bun",
+            "space buns",
+            "half up half down hair",
+            "side swept bangs",
+            "curtain bangs",
+            "blunt bangs",
+            "hair over one eye",
+            "tousled hair",
+            "windblown hair",
+            "wet hair (styled)",
+            "voluminous hair"
+          ]
+        },
+        "hair_length": { "label": "Hair Length", "options": ["none", "very short hair", "short hair", "medium hair", "long hair", "very long hair", "waist-length hair", "floor-length hair"] },
+        "hair_color": {
+          "label": "Hair Color",
+          "options": [
+            "none",
+            "black hair",
+            "dark brown hair",
+            "brown hair",
+            "light brown hair",
+            "blonde hair",
+            "platinum blonde hair",
+            "strawberry blonde hair",
+            "white hair",
+            "silver hair",
+            "gray hair",
+            "red hair",
+            "auburn hair",
+            "copper hair",
+            "pink hair",
+            "pastel pink hair",
+            "blue hair",
+            "teal hair",
+            "green hair",
+            "purple hair",
+            "lavender hair",
+            "two-tone hair",
+            "ombre hair",
+            "highlighted hair",
+            "money piece highlights"
+          ]
+        },
+        "hair_texture": { "label": "Hair Texture / Finish", "options": ["none", "smooth hair", "silky hair", "glossy hair", "matte hair", "wet hair", "fluffy hair", "frizzy hair", "messy hair", "sleek hair"] },
+        "hair_accessories": { "label": "Hair Accessories", "type": "multiselect", "options": ["none", "hair clip", "hair ribbon", "hair bow", "headband", "tiara", "flower hair ornament", "hairpins", "scrunchie", "beret", "beanie"] }
+      }
+    },
+
+    "Head & Face": {
+      "enable": true,
+      "fields": {
+        "face_shape": { "label": "Face Shape", "options": ["none", "oval face", "round face", "heart-shaped face", "square jawline", "soft jawline", "sharp jawline", "cute face", "mature face", "high cheekbones"] },
+        "skin": { "label": "Skin / Complexion", "options": ["none", "smooth skin", "natural skin texture", "freckles", "beauty mark", "tan skin", "pale skin", "porcelain skin", "dewy skin", "soft blush"] },
+        "eyes_shape": { "label": "Eyes Shape", "options": ["none", "large eyes", "almond eyes", "narrow eyes", "cat eyes", "droopy eyes", "sleepy eyes", "sharp eyes"] },
+        "eyes_color": { "label": "Eyes Color", "options": ["none", "blue eyes", "green eyes", "brown eyes", "hazel eyes", "gray eyes", "amber eyes"] },
+        "eyelashes": { "label": "Eyelashes", "options": ["none", "long eyelashes", "thick eyelashes", "natural eyelashes", "dramatic eyelashes"] },
+        "eyebrows": { "label": "Eyebrows", "options": ["none", "thin eyebrows", "thick eyebrows", "arched eyebrows", "straight eyebrows", "natural eyebrows"] },
+        "nose": { "label": "Nose", "options": ["none", "small nose", "button nose", "straight nose", "sharp nose"] },
+        "lips": { "label": "Lips", "options": ["none", "small lips", "full lips", "glossy lips", "matte lips", "natural lips"] },
+        "expression": { "label": "Expression", "options": ["none", "neutral expression", "soft smile", "bright smile", "smirk", "serious expression", "confident expression", "surprised expression", "thoughtful expression"] },
+        "makeup": { "label": "Makeup", "options": ["none", "no makeup", "natural makeup", "eyeliner", "soft glam", "matte makeup", "glossy makeup"] }
+      }
+    },
+
+    "Neck & Accessories": {
+      "enable": true,
+      "fields": {
+        "neckwear": { "label": "Neckwear", "options": ["none", "choker", "necklace", "pendant", "scarf", "tie", "ribbon", "collar"] },
+        "earrings": { "label": "Earrings", "options": ["none", "stud earrings", "hoop earrings", "dangling earrings", "ear cuffs", "pearl earrings"] },
+        "glasses": { "label": "Glasses", "options": ["none", "glasses", "round glasses", "square glasses", "sunglasses", "visor"] },
+        "accessories_pack": {
+          "label": "Accessories Pack",
+          "type": "multiselect",
+          "options": [
+            "none",
+            "watch",
+            "bracelet",
+            "rings",
+            "handbag",
+            "tote bag",
+            "backpack",
+            "clutch bag",
+            "crossbody bag",
+            "belt bag",
+            "earphones",
+            "scarf",
+            "beanie",
+            "cap",
+            "beret",
+            "leather gloves",
+            "winter gloves"
+          ]
+        }
+      }
+    },
+
+    "Upper Body / Chest": {
+      "enable": true,
+      "fields": {
+        "body_type_upper": { "label": "Upper Body Type", "options": ["none", "slim build", "athletic build", "curvy build", "muscular build"] },
+
+        "underlayer": {
+          "label": "Underlayer (Layer 0)",
+          "options": [
+            "none",
+            "basic tank top",
+            "basic t-shirt",
+            "long-sleeve base layer",
+            "turtleneck underlayer",
+            "thermal base layer",
+            "compression base layer",
+            "button-up undershirt",
+            "sports base layer"
+          ]
+        },
+
+        "top_clothing": {
+          "label": "Top Clothing",
+          "options": [
+            "none",
+            "t-shirt",
+            "oversized t-shirt",
+            "tank top",
+            "crop top",
+            "turtleneck top",
+            "mock neck top",
+            "shirt",
+            "linen shirt",
+            "flannel shirt",
+            "dress shirt",
+            "button-up blouse",
+            "blouse",
+            "silk blouse",
+            "cardigan",
+            "cardigan (oversized)",
+            "cardigan (fitted)",
+            "sweater",
+            "knit sweater",
+            "quarter zip sweater",
+            "turtleneck sweater",
+            "hoodie",
+            "zip-up hoodie",
+            "sports bra",
+            "vest (casual)",
+            "waistcoat",
+            "denim jacket",
+            "leather jacket",
+            "motorcycle jacket",
+            "bomber jacket",
+            "varsity jacket",
+            "windbreaker",
+            "rain jacket",
+            "puffer jacket",
+            "parka",
+            "trench coat",
+            "long coat",
+            "pea coat",
+            "winter coat",
+            "blazer",
+            "double-breasted blazer",
+            "cropped jacket",
+            "utility jacket",
+            "tactical jacket",
+            "tactical vest",
+            "business suit",
+            "sci-fi bodysuit"
+          ]
+        },
+
+        "outerwear": {
+          "label": "Outerwear (Layer 2)",
+          "options": [
+            "none",
+            "blazer",
+            "trench coat",
+            "long coat",
+            "winter coat",
+            "puffer jacket",
+            "parka",
+            "denim jacket",
+            "leather jacket",
+            "bomber jacket",
+            "windbreaker",
+            "rain jacket",
+            "hoodie (open)",
+            "cardigan",
+            "utility jacket",
+            "tactical jacket"
+          ]
+        },
+
+        "headwear": {
+          "label": "Headwear",
+          "options": ["none", "beanie", "cap", "bucket hat", "beret", "fedora", "wide-brim hat", "hood up", "headscarf", "hairband (sport)"]
+        },
+
+        "bag_strap_gear": {
+          "label": "Bag / Strap Gear",
+          "type": "multiselect",
+          "options": [
+            "none",
+            "backpack",
+            "crossbody bag",
+            "tote bag",
+            "handbag",
+            "clutch bag",
+            "belt bag",
+            "camera strap",
+            "utility harness",
+            "chest rig (fashion)",
+            "shoulder straps",
+            "lanyard"
+          ]
+        },
+
+        "top_fit": {
+          "label": "Top Fit / Details",
+          "options": [
+            "none",
+            "tight fit",
+            "loose fit",
+            "off-shoulder",
+            "open jacket",
+            "zipper",
+            "buttons",
+            "lace trim",
+            "frills",
+            "puffy sleeves",
+            "sleeveless",
+            "long sleeves",
+            "short sleeves",
+            "rolled sleeves",
+            "turtleneck"
+          ]
+        },
+        "top_material": { "label": "Top Material", "options": ["none", "cotton", "silk", "leather", "denim", "wool", "linen", "synthetic fabric", "nylon", "mesh", "metallic fabric"] }
+      }
+    },
+
+    "Waist / Hips": {
+      "enable": true,
+      "fields": {
+        "waist_type": { "label": "Waist / Hips Type", "options": ["none", "slim waist", "athletic waist", "curvy hips", "wide hips", "hourglass figure"] },
+        "bottom_clothing": {
+          "label": "Bottom Clothing",
+          "options": [
+            "none",
+            "jeans",
+            "skinny jeans",
+            "straight jeans",
+            "high-waisted pants",
+            "tailored trousers",
+            "pleated trousers",
+            "wide-leg pants",
+            "straight pants",
+            "chinos",
+            "corduroy pants",
+            "paperbag waist pants",
+            "joggers",
+            "track pants",
+            "cargo pants",
+            "shorts",
+            "cargo shorts",
+            "bermuda shorts",
+            "leggings",
+            "mini skirt",
+            "pleated skirt",
+            "pencil skirt",
+            "tennis skirt",
+            "a-line skirt",
+            "wrap skirt",
+            "midi skirt",
+            "long skirt",
+            "satin skirt",
+            "wool skirt",
+            "culottes",
+            "leather pants (fashion)",
+            "suit pants"
+          ]
+        },
+        "belt_accessory": { "label": "Belt / Waist Accessories", "options": ["none", "belt", "utility belt", "waist chain", "fanny pack"] }
+      }
+    },
+
+    "Legs": {
+      "enable": true,
+      "fields": {
+        "leg_shape": { "label": "Leg Shape", "options": ["none", "long legs", "slim legs", "toned legs", "athletic legs"] },
+        "legwear": { "label": "Legwear", "options": ["none", "bare legs", "knee socks", "thigh highs", "stockings", "pantyhose", "fishnet stockings (fashion)", "leg warmers"] },
+        "legwear_style": { "label": "Legwear Style / Fabric", "options": ["none", "ribbed stockings", "sheer stockings", "opaque tights", "patterned tights", "lace-pattern tights (fashion)", "micro pattern", "seamless tights", "thermal tights"] }
+      }
+    },
+
+    "Feet / Shoes": {
+      "enable": true,
+      "fields": {
+        "shoes": {
+          "label": "Shoes",
+          "options": [
+            "none",
+            "sneakers",
+            "running shoes",
+            "chunky sneakers",
+            "platform sneakers",
+            "high-top sneakers",
+            "boots",
+            "ankle boots",
+            "chelsea boots",
+            "knee-high boots",
+            "combat boots",
+            "combat boots (polished)",
+            "winter boots",
+            "rain boots",
+            "dress shoes",
+            "oxfords",
+            "derby shoes",
+            "loafers",
+            "mary janes",
+            "high heels",
+            "mules",
+            "sandals",
+            "clogs"
+          ]
+        }
+      }
+    },
+
+    "Pose & Composition": {
+      "enable": true,
+      "fields": {
+        "pose": { "label": "Pose", "options": ["none", "standing", "sitting", "walking", "leaning against wall", "looking at viewer", "over shoulder look", "side profile", "hands on hips", "arms crossed", "holding coffee cup", "reading a book", "using laptop"] },
+        "framing": { "label": "Framing / Shot", "options": ["none", "close-up", "headshot", "portrait", "half body", "three-quarter body", "full body", "wide shot"] },
+        "background_focus": { "label": "Background Focus", "options": ["none", "simple background", "detailed background", "bokeh background", "depth of field"] },
+        "composition_rules": { "label": "Composition Rules", "type": "multiselect", "options": ["none", "rule of thirds", "centered composition", "leading lines", "symmetry", "negative space", "golden ratio", "foreground framing"] }
+      }
+    },
+
+    "Camera": {
+      "enable": true,
+      "fields": {
+        "camera_angle": { "label": "Camera Angle", "options": ["none", "eye level", "low angle", "high angle", "dutch angle", "three-quarter view", "from behind"] },
+        "lens_style": { "label": "Lens / Look", "options": ["none", "35mm photo", "50mm photo", "85mm portrait", "wide-angle lens", "cinematic lens", "film still", "telephoto compression"] },
+        "camera_settings": { "label": "Camera Settings", "type": "multiselect", "options": ["none", "shallow depth of field", "deep depth of field", "soft bokeh", "motion blur (subtle)", "fast shutter look", "long exposure look", "natural vignette"] }
+      }
+    },
+
+    "Lighting": {
+      "enable": true,
+      "fields": {
+        "lighting_type": { "label": "Lighting Type", "options": ["none", "soft studio lighting", "cinematic lighting", "dramatic lighting", "rim lighting", "backlight", "neon lighting", "golden hour lighting", "sunset lighting", "night lighting", "candlelight", "volumetric lighting", "god rays", "moody lighting", "overcast lighting", "window light"] },
+        "light_quality": { "label": "Light Quality", "options": ["none", "soft shadows", "hard shadows", "high contrast", "low contrast", "HDR lighting", "diffused light"] },
+        "light_direction": { "label": "Light Direction", "options": ["none", "front light", "side light", "top light", "under light", "back light", "three-point lighting"] }
+      }
+    },
+
+    "Scenery": {
+      "enable": true,
+      "fields": {
+        "scene_type": { "label": "Scene Type", "options": ["none", "indoor", "outdoor", "studio", "modern apartment", "cozy bedroom", "library", "cafe", "bar", "office", "conference room", "hotel lobby", "museum", "forest", "garden", "beach", "mountains", "snow landscape", "rainy street", "rooftop at night", "city street", "cyberpunk city", "futuristic lab", "subway station"] },
+        "time_weather": { "label": "Time / Weather", "options": ["none", "daytime", "night", "sunset", "sunrise", "rain", "fog", "snow", "storm", "clear sky", "overcast"] },
+        "environment_details": { "label": "Environment Details", "type": "multiselect", "options": ["none", "soft background blur", "light rain reflections", "wet pavement", "dust particles", "sun beams", "neon reflections", "steam", "city lights", "plants in background", "bookshelves", "coffee cups", "laptop on desk"] }
+      }
+    },
+
+    "Mood / Color Grade": {
+      "enable": true,
+      "fields": {
+        "mood": { "label": "Mood", "options": ["none", "warm", "cool", "moody", "romantic", "calm", "energetic", "mysterious", "clean", "dramatic"] },
+        "color_grade": { "label": "Color Grade", "options": ["none", "natural colors", "teal and orange", "muted colors", "pastel colors", "high saturation", "low saturation", "monochrome", "soft contrast", "crisp contrast"] }
+      }
+    },
+
+    "Color Palette": {
+      "enable": true,
+      "fields": {
+        "palette_base": { "label": "Base Palette", "options": ["none", "monochrome black and white", "neutral tones", "earth tones", "pastel palette", "neon palette", "muted colors", "high saturation colors", "cold color palette", "warm color palette"] },
+        "palette_primary_color": { "label": "Primary Color", "options": ["none", "black", "white", "gray", "beige", "brown", "navy", "blue", "teal", "green", "olive", "red", "burgundy", "pink", "purple", "lavender", "yellow", "orange"] },
+        "palette_accent": { "label": "Accent Color", "options": ["none", "silver accents", "gold accents", "neon accents", "red accents", "blue accents", "green accents", "pink accents", "purple accents", "white accents", "black accents"] },
+        "material_theme": { "label": "Material Theme", "type": "multiselect", "options": ["none", "denim textures", "leather textures", "knit textures", "linen textures", "metallic details", "matte fabric", "glossy fabric", "wet look fabric (fashion)", "layered fabrics"] }
+      }
+    },
+
+    "Art Style & Quality": {
+      "enable": true,
+      "fields": {
+        "style": { "label": "Art Style", "options": ["none", "photorealistic", "semi-realistic", "cinematic", "3D render", "unreal engine style", "digital photography", "editorial photo", "film still"] },
+        "quality": { "label": "Quality Tags", "type": "multiselect", "options": ["none", "high quality", "best quality", "ultra detailed", "sharp focus", "highly detailed face", "detailed eyes", "skin detail", "subtle film grain", "bokeh", "masterpiece", "clean composition"] }
+      }
+    },
+
+    "Negative Preset": {
+      "enable": true,
+      "fields": {
+        "negative_preset": { "label": "Negative Preset", "type": "preset_selector", "source": "negative_presets", "filter_prefix": "neg_" },
+        "negative_preset_mode": { "label": "Negative Preset Mode", "type": "preset_mode", "options": ["Add preset tags to prompt", "Apply preset to fields (set dropdowns)", "Both (add tags + set fields)"] }
+      }
+    },
+
+    "Negative Prompt Helpers": {
+      "enable": true,
+      "fields": {
+        "neg_helpers": {
+          "label": "Negative Prompt Quick Pick",
+          "options": [
+            "none",
+            "lowres, blurry, bad anatomy, bad hands, extra fingers, missing fingers, deformed, watermark, text, logo",
+            "low quality, worst quality, jpeg artifacts, blurry, out of focus, noise",
+            "bad face, asymmetrical eyes, crossed eyes, distorted mouth, bad proportions",
+            "bad background, messy background, clutter, overexposed, underexposed",
+            "duplicate, twins, cloned face, same person twice, extra head, extra arms, extra legs",
+            "cartoon, anime, cgi, plastic skin, wax skin, doll-like, over-smoothed skin",
+            "nsfw, nudity, explicit, porn, sex, nipples, genitals"
+          ]
+        }
+      }
+    }
+  }
+}
+
